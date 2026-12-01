@@ -1,0 +1,2 @@
+# Restart kanata when the Kinesis Adv360 keyboard connects, so kanata grabs it
+ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_USB_VENDOR_ID}=="29ea", ENV{ID_USB_MODEL_ID}=="0360", ENV{ID_USB_INTERFACE_NUM}=="01", RUN+="/usr/bin/systemctl --no-block restart kanata.service"

@@ -1,0 +1,52 @@
+# /etc/systemd/system/kanata.service
+[Unit]
+Description=Kanata keyboard remapper
+Documentation=https://github.com/jtroo/kanata
+Wants=modprobe@uinput.service
+After=modprobe@uinput.service
+
+[Service]
+Type=simple
+User=kanata
+Group=kanata
+ExecStart=/usr/local/bin/kanata --quiet --cfg /etc/kanata/kanata-config.kbd
+Restart=on-failure
+# Security
+CapabilityBoundingSet=
+DeviceAllow=/dev/uinput rw
+DeviceAllow=char-input
+DeviceAllow=/dev/stdin
+DevicePolicy=strict
+PrivateDevices=true
+BindPaths=/dev/uinput
+BindReadOnlyPaths=/dev/stdin
+BindReadOnlyPaths=/dev/input/
+InaccessiblePaths=/dev/shm
+LockPersonality=true
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+PrivateUsers=true
+#ProtectClock=true # Disabled as per original example notes
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectSystem=strict
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+RemoveIPC=true
+IPAddressDeny=any
+RestrictSUIDSGID=true
+RestrictRealtime=true
+MemoryDenyWriteExecute=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
