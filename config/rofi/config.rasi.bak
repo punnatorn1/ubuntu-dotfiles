@@ -1,0 +1,94 @@
+configuration {
+  display-drun: "Applications:";
+  display-window: "Windows:";
+  drun-display-format: "{icon} {name}";
+  modi: "window,run,drun";
+  show-icons: true;
+  icon-theme: "Papirus";
+}
+
+//@theme "/usr/share/rofi/themes/dmenu.rasi"
+
+/* 1. We completely remove the EverForest import so it stops polluting the theme */
+
+* {
+    /* 2. The Void Palette */
+    bg-base: #050505;       /* Pure black background */
+    bg-alt:  #121212;       /* Dark gray for the search bar */
+    fg-text: #a3a3a3;       /* Muted gray for normal text */
+    fg-highlight: #d4d4d4;  /* Bright gray for selected text */
+    border-color: #262626;  /* Dark gray for borders and selection boxes */
+    scrollbar-handle: #383838; /* Muted gray for the moving bar */
+    scrollbar-track:  #0a0a0a; /* Almost pitch black for the track */
+
+    font: "Maple Mono NF 18";
+    
+    /* Set default behaviors */
+    background-color: transparent;
+    text-color: @fg-text;
+}
+
+window {
+    background-color: @bg-base;
+    border: 2px;            /* Thinned out from 8px for a sharper Void look */
+    border-color: @border-color;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-color: @border-color;
+    padding: 10px;
+}
+
+entry {
+    placeholder-color: #525252;
+    text-color: @fg-highlight;
+    placeholder: "I am God";
+}
+
+listview {
+    fixed-height: true;
+    padding: 5px 0 0 0;
+}
+
+separator {
+    background-color: transparent;
+    border-color: #262626;  /* Matches your dark border gray */
+    border: 1px dash 0px 0px;
+}
+
+scrollbar {
+    handle-color: @scrollbar-handle;
+    background-color: @scrollbar-track;
+    handle-width: 4px;
+    border: 0px;
+}
+
+element {
+    padding: 5px 10px;
+    background-color: transparent;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color: @fg-text;
+}
+
+element-icon {
+    size:           1.5em;
+    padding:        0 10px 0 0;
+    vertical-align: 0.5;
+}
+
+element normal active {
+    text-color: @fg-highlight;
+}
+
+element selected normal, element selected active {
+    background-color:   @border-color;
+    text-color:         @fg-highlight;
+}
+
+prompt {
+    enabled: false;
+}

@@ -1,0 +1,79 @@
+configuration {
+  display-drun: "Applications:";
+  display-window: "Windows:";
+  drun-display-format: "{name}";
+  modi: "window,run,drun";
+  show-icons: false;
+  icon-theme: "Papirus";
+}
+
+//@theme "/usr/share/rofi/themes/dmenu.rasi"
+
+/* 1. We completely remove the EverForest import so it stops polluting the theme */
+
+/* 2. Palette (bg-base, fg-text, ...): set by the `theme` script, see ~/.config/themes */
+@import "~/.config/themes/current/rofi.rasi"
+
+* {
+    font: "Maple Mono NF 18";
+    
+    /* Set default behaviors */
+    background-color: transparent;
+    text-color: @fg-text;
+}
+
+window {
+    width: 600px;
+    background-color: @bg-base;
+    border: 1px;            /* Thinned out from 8px for a sharper Void look */
+    border-color: @border-color;
+}
+
+/* Only the search bar and the list: no mode switcher row */
+mainbox {
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    children: [ entry ];
+    border: 0 0 1px 0;
+    border-color: @border-color;
+    padding: 10px;
+}
+
+entry {
+    placeholder-color: @placeholder-color;
+    text-color: @fg-highlight;
+    placeholder: "I am God";
+}
+
+listview {
+    lines: 8;
+    scrollbar: false;
+    fixed-height: true;
+    padding: 5px 0 0 0;
+    border: 0;   /* drop rofi's default dashed top line; inputbar draws the solid one */
+}
+
+element {
+    padding: 5px 10px;
+    background-color: transparent;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color: @fg-text;
+}
+
+element normal active {
+    text-color: @fg-highlight;
+}
+
+element selected normal, element selected active {
+    background-color:   @selected-bg;
+    text-color:         @fg-highlight;
+}
+
+prompt {
+    enabled: false;
+}

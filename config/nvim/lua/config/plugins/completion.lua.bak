@@ -1,0 +1,50 @@
+return {
+  {
+    'saghen/blink.cmp',
+    -- optional: provides snippets for the snippet source
+    dependencies = { 'rafamadriz/friendly-snippets', 'L3MON4D3/LuaSnip' },
+
+    -- use a release tag to download pre-built binaries
+    version = '1.*',
+
+    opts = {
+      snippets = { preset = "luasnip" },
+      keymap = {
+        preset = 'default',
+        ['<Tab>'] = {
+          function(cmp)
+            local ls = require("luasnip")
+            if ls.expandable() then
+              -- 1. Cancel blink's background task to unlock the buffer
+              cmp.cancel()
+
+              -- 2. Schedule LuaSnip to expand safely on the very next tick
+              vim.schedule(function()
+                ls.expand()
+              end)
+
+              return true -- Tell blink we handled the keystroke
+            end
+          end,
+
+          'accept',
+          'fallback'
+        },
+      },
+      sources = {
+        default = { "lsp", "path", "snippets", "buffer", "jupynium" },
+        providers = {
+          jupynium = {
+            name = "Jupynium",
+            module = "jupynium.blink_cmp",
+            score_offset = 100,
+          }
+        },
+      },
+      appearance = {
+        nerd_font_variant = 'mono' },
+
+      signature = { enabled = true }
+    },
+  }
+}
